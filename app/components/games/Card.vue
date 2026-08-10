@@ -9,7 +9,7 @@
       :class="cardTheme.ring"
     >
       <!-- Game Capsule Banner -->
-      <div class="bg-muted relative aspect-[460/215] shrink-0 overflow-hidden">
+      <div class="bg-muted relative aspect-460/215 shrink-0 overflow-hidden">
         <img
           :src="game.header_img"
           :alt="game.name"
@@ -57,7 +57,9 @@
             v-if="game.playtime_2weeks && game.playtime_2weeks > 0"
             class="flex flex-col items-end"
           >
-            <span class="text-[10px] font-semibold tracking-wider text-cyan-600 dark:text-cyan-500 uppercase">
+            <span
+              class="text-[10px] font-semibold tracking-wider text-cyan-600 uppercase dark:text-cyan-500"
+            >
               {{ $t("index.recent") }}
             </span>
             <span class="mt-0.5 text-xs font-bold text-cyan-600 dark:text-cyan-400">

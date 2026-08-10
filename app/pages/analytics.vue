@@ -11,7 +11,7 @@
           </div>
           <div>
             <h1
-              class="bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl dark:from-neutral-50 dark:via-neutral-100 dark:to-neutral-400"
+              class="bg-linear-to-r from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl dark:from-neutral-50 dark:via-neutral-100 dark:to-neutral-400"
             >
               {{ $t("analytics.title") }}
             </h1>
@@ -70,7 +70,7 @@
 
     <!-- Loaded Analytics State -->
     <section v-else class="animate-fade-in space-y-8">
-      <UiCard class="from-card to-card/50 overflow-hidden bg-gradient-to-br">
+      <UiCard class="from-card to-card/50 overflow-hidden bg-linear-to-b">
         <UiCardContent class="p-6">
           <!-- Period Selector Row -->
           <div class="border-border/60 flex items-center justify-between border-b pb-4">
@@ -252,7 +252,7 @@
               <div
                 v-else
                 class="flex flex-1 flex-col justify-start space-y-4 overflow-y-auto pr-1"
-                :class="topGames.length > 5 ? 'max-h-[520px]' : ''"
+                :class="topGames.length > 5 ? 'max-h-130' : ''"
               >
                 <div
                   v-for="(game, index) in topGames"
@@ -316,7 +316,7 @@
                       class="flex h-2 overflow-hidden rounded-full bg-neutral-200 shadow-inner dark:bg-neutral-800/80"
                     >
                       <div
-                        class="h-full rounded-full bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-500 opacity-90 transition-all duration-1000 ease-out dark:from-violet-500 dark:via-indigo-500 dark:to-cyan-400"
+                        class="h-full rounded-full bg-linear-to-r from-violet-600 via-indigo-500 to-cyan-500 opacity-90 transition-all duration-1000 ease-out dark:from-violet-500 dark:via-indigo-500 dark:to-cyan-400"
                         :style="{ width: `${(game.display_hours / topMaxPlaytime) * 100}%` }"
                       ></div>
                     </div>
@@ -354,7 +354,7 @@
         </div>
 
         <!-- Excluded / All Games List -->
-        <div class="max-h-[360px] space-y-2 overflow-y-auto py-2 pr-1">
+        <div class="max-h-90 space-y-2 overflow-y-auto py-2 pr-1">
           <div
             v-if="filteredGamesForExclusions.length === 0"
             class="text-muted-foreground py-8 text-center text-xs font-medium"

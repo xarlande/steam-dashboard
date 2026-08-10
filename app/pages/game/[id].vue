@@ -2,9 +2,9 @@
   <div>
     <!-- Loading State (Hero Details) -->
     <section v-if="isLoading" class="mb-8">
-      <UiCard class="animate-pulse bg-card border-border p-6 sm:p-8">
+      <UiCard class="bg-card border-border animate-pulse p-6 sm:p-8">
         <div class="flex flex-col items-center gap-6 md:flex-row">
-          <UiSkeleton class="aspect-[460/215] w-full rounded-xl md:w-[220px]" />
+          <UiSkeleton class="aspect-460/215 w-full rounded-xl md:w-55" />
           <div class="w-full flex-1 space-y-4">
             <UiSkeleton class="h-8 w-1/2 rounded-md" />
             <UiSkeleton class="h-4 w-1/4 rounded-md" />
@@ -21,7 +21,7 @@
           <!-- Banner & Name -->
           <div class="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
             <div
-              class="border-border relative aspect-[460/215] w-[220px] shrink-0 overflow-hidden rounded-xl border shadow-md"
+              class="border-border relative aspect-460/215 w-55 shrink-0 overflow-hidden rounded-xl border shadow-md"
             >
               <img
                 :src="headerImgUrl"
@@ -40,12 +40,15 @@
                   class="h-6 rounded-md px-2.5 text-[11px] font-semibold transition-colors"
                   :class="
                     isGameHidden(Number(appid))
-                      ? 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20'
+                      ? 'border-rose-500/30 bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 dark:text-rose-400'
                       : 'border-border text-muted-foreground hover:bg-neutral-100 dark:hover:bg-neutral-800'
                   "
                   @click="toggleGameHidden(Number(appid), gameName)"
                 >
-                  <EyeOffIcon v-if="isGameHidden(Number(appid))" class="mr-1.5 h-3 w-3 text-rose-500" />
+                  <EyeOffIcon
+                    v-if="isGameHidden(Number(appid))"
+                    class="mr-1.5 h-3 w-3 text-rose-500"
+                  />
                   <EyeIcon v-else class="mr-1.5 h-3 w-3" />
                   <span>
                     {{
@@ -78,13 +81,13 @@
 
           <!-- Achievements Progress (shadcn Progress) -->
           <div
-            class="bg-muted/40 border-border flex min-w-[150px] shrink-0 flex-col items-center justify-center rounded-xl border p-4"
+            class="bg-muted/40 border-border flex min-w-37.5 shrink-0 flex-col items-center justify-center rounded-xl border p-4"
           >
             <span class="text-muted-foreground text-[10px] font-bold tracking-widest uppercase">{{
               $t("game.unlockedLabel")
             }}</span>
             <span
-              class="mt-1 bg-gradient-to-br from-cyan-600 to-indigo-600 bg-clip-text text-3xl font-black tracking-tight text-transparent dark:from-cyan-400 dark:to-indigo-400"
+              class="mt-1 bg-linear-to-br from-cyan-600 to-indigo-600 bg-clip-text text-3xl font-black tracking-tight text-transparent dark:from-cyan-400 dark:to-indigo-400"
             >
               {{ unlockedPercent }}%
             </span>
@@ -106,12 +109,14 @@
       class="animate-fade-in mb-8"
     >
       <UiCard
-        class="border-emerald-500/20 bg-gradient-to-r from-emerald-500/10 to-transparent shadow-xs dark:from-emerald-950/20"
+        class="border-emerald-500/20 bg-linear-to-r from-emerald-500/10 to-transparent shadow-xs dark:from-emerald-950/20"
       >
         <UiCardContent class="flex items-center gap-4 p-6">
           <span class="text-3xl select-none">🏆</span>
           <div>
-            <h3 class="text-base leading-snug font-extrabold text-emerald-600 dark:text-emerald-400">
+            <h3
+              class="text-base leading-snug font-extrabold text-emerald-600 dark:text-emerald-400"
+            >
               {{ $t("game.congratsTitle") }}
             </h3>
             <p class="text-muted-foreground mt-0.5 text-xs font-medium">

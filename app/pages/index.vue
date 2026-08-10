@@ -30,7 +30,7 @@
         :key="i"
         class="bg-card/45 border-border/50 flex h-full flex-col gap-0 overflow-hidden py-0"
       >
-        <UiSkeleton class="aspect-[460/215] w-full" />
+        <UiSkeleton class="aspect-460/215 w-full" />
         <div class="flex-1 space-y-4 p-4">
           <div class="space-y-2">
             <UiSkeleton class="h-4.5 w-2/3 rounded-md" />

@@ -56,9 +56,7 @@
                 <span v-else>🌱</span>
               </span>
               <div>
-                <h4
-                  class="mb-1 text-sm font-extrabold tracking-tight tracking-wide uppercase opacity-90"
-                >
+                <h4 class="mb-1 text-sm font-extrabold tracking-wide uppercase opacity-90">
                   {{ $t("detox.tipsTitle") }}
                 </h4>
                 <p class="text-sm leading-relaxed font-semibold opacity-95">
@@ -229,8 +227,8 @@
                   class="h-8 w-8 shrink-0 rounded-xl transition-transform active:scale-95"
                   :class="
                     getGameCategory(game) === 'story'
-                      ? 'border-cyan-500/20 bg-cyan-500/5 text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300'
-                      : 'border-rose-500/20 bg-rose-500/5 text-rose-600 dark:text-rose-500 hover:text-rose-700 dark:hover:text-rose-400'
+                      ? 'border-cyan-500/20 bg-cyan-500/5 text-cyan-600 hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300'
+                      : 'border-rose-500/20 bg-rose-500/5 text-rose-600 hover:text-rose-700 dark:text-rose-500 dark:hover:text-rose-400'
                   "
                   :title="
                     getGameCategory(game) === 'story'

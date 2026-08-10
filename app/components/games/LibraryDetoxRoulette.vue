@@ -13,7 +13,7 @@
 
       <!-- Modal Title -->
       <h3
-        class="mb-6 flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-violet-600 bg-clip-text text-xl font-extrabold tracking-tight text-transparent dark:from-cyan-400 dark:to-violet-400"
+        class="mb-6 flex items-center gap-2 bg-linear-to-r from-cyan-600 to-violet-600 bg-clip-text text-xl font-extrabold tracking-tight text-transparent dark:from-cyan-400 dark:to-violet-400"
       >
         <span>🎡</span> {{ $t("roulette.title") }}
       </h3>
@@ -35,7 +35,7 @@
               @error="handleImageError"
             />
             <span
-              class="text-foreground mt-2 max-w-[260px] truncate text-sm font-black tracking-tight"
+              class="text-foreground mt-2 max-w-65 truncate text-sm font-black tracking-tight"
               >{{ game.name }}</span
             >
           </div>
@@ -48,7 +48,7 @@
 
         <!-- Side shadow overlays to make it look 3D cylindrical -->
         <div
-          class="pointer-events-none absolute inset-0 bg-gradient-to-b from-popover/80 via-transparent to-popover/80 dark:from-neutral-950/60 dark:to-neutral-950/60"
+          class="from-popover/80 to-popover/80 pointer-events-none absolute inset-0 bg-linear-to-b via-transparent dark:from-neutral-950/60 dark:to-neutral-950/60"
         ></div>
       </div>
 
@@ -74,7 +74,9 @@
         <div v-else-if="finalSelectedGame" class="animate-fade-in space-y-5">
           <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-4.5 text-sm">
             <span class="mb-2 block text-2xl select-none">✨</span>
-            <p class="mb-2 leading-snug font-bold text-cyan-600 dark:text-cyan-400">{{ $t("roulette.landing") }}</p>
+            <p class="mb-2 leading-snug font-bold text-cyan-600 dark:text-cyan-400">
+              {{ $t("roulette.landing") }}
+            </p>
             <h4 class="text-foreground text-lg font-black tracking-tight">
               {{ finalSelectedGame.name }}
             </h4>
