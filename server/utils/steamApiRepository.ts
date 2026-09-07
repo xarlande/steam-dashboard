@@ -18,4 +18,9 @@ export const steamApiRepository = {
     const url = `https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid=${appid}&format=json`;
     return await $fetch<any>(url);
   },
+
+  async resolveVanityURL(apiKey: string, vanityUrl: string) {
+    const url = `https://api.steampowered.com/ISteamUser/ResolveVanityURL/v1/?key=${apiKey}&vanityurl=${encodeURIComponent(vanityUrl)}`;
+    return await $fetch<any>(url);
+  },
 };

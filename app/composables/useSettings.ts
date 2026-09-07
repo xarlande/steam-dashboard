@@ -1,4 +1,5 @@
 import { ref, watch, type Ref } from "vue";
+import { useDebounceFn } from "@vueuse/core";
 import { useI18n } from "vue-i18n";
 import { toast } from "vue-sonner";
 
@@ -10,6 +11,74 @@ export function useSettings(isOpen: Ref<boolean | undefined>) {
 
   // Local form states
   const localSteamId = ref("");
+  const resolvedSteamId = ref("");
+  const isResolving = ref(false);
+  const resolveStatus = ref<"idle" | "success" | "error">("idle");
+  const resolveMessage = ref("");
+
+  const resolveInput = async (val: string) => {
+    const input = val.trim();
+    if (!input) {
+      resolvedSteamId.value = "";
+      resolveStatus.value = "idle";
+      resolveMessage.value = "";
+      return;
+    }
+
+    // 1. Direct 17-digit numeric ID
+    if (/^[0-9]{17}$/.test(input)) {
+      resolvedSteamId.value = input;
+      resolveStatus.value = "success";
+      resolveMessage.value = input;
+      return;
+    }
+
+    // 2. Profile URL with 17-digit numeric ID
+    const profilesMatch = input.match(/profiles\/([0-9]{17})/);
+    if (profilesMatch?.[1]) {
+      resolvedSteamId.value = profilesMatch[1];
+      resolveStatus.value = "success";
+      resolveMessage.value = profilesMatch[1];
+      return;
+    }
+
+    // 3. Custom URL or vanity name -> query server resolver
+    isResolving.value = true;
+    try {
+      const res = await $fetch<{
+        success: boolean;
+        steamId?: string;
+        vanity?: string;
+        error?: string;
+      }>("/api/steam/resolve", {
+        params: { input },
+      });
+
+      if (res.success && res.steamId) {
+        resolvedSteamId.value = res.steamId;
+        resolveStatus.value = "success";
+        resolveMessage.value = res.vanity ? `${res.vanity} (${res.steamId})` : res.steamId;
+      } else {
+        resolvedSteamId.value = "";
+        resolveStatus.value = "error";
+        resolveMessage.value = res.error || t("index.credentials.profileNotFound");
+      }
+    } catch {
+      resolvedSteamId.value = "";
+      resolveStatus.value = "error";
+      resolveMessage.value = t("index.credentials.resolveError");
+    } finally {
+      isResolving.value = false;
+    }
+  };
+
+  const debouncedResolve = useDebounceFn((val: string) => {
+    resolveInput(val);
+  }, 400);
+
+  watch(localSteamId, (newVal) => {
+    debouncedResolve(newVal);
+  });
 
   // Initialize on open
   watch(
@@ -17,24 +86,53 @@ export function useSettings(isOpen: Ref<boolean | undefined>) {
     (newVal) => {
       if (newVal) {
         localSteamId.value = cookieSteamId.value || "";
+        if (localSteamId.value) {
+          resolveInput(localSteamId.value);
+        } else {
+          resolveStatus.value = "idle";
+          resolveMessage.value = "";
+          resolvedSteamId.value = "";
+        }
       }
     },
     { immediate: true },
   );
 
-  function saveSettings() {
-    cookieSteamId.value = localSteamId.value.trim();
+  async function saveSettings(): Promise<boolean> {
+    const input = localSteamId.value.trim();
+    if (!input) {
+      cookieSteamId.value = "";
+      toast.success(t("common.savedSuccessfully"));
+      return true;
+    }
+
+    // If resolution hasn't run or is pending, run it directly
+    if (isResolving.value || (!resolvedSteamId.value && resolveStatus.value !== "error")) {
+      await resolveInput(input);
+    }
+
+    if (resolveStatus.value === "error" || !resolvedSteamId.value) {
+      toast.error(resolveMessage.value || t("index.credentials.profileNotFound"));
+      return false;
+    }
+
+    cookieSteamId.value = resolvedSteamId.value;
     toast.success(t("common.savedSuccessfully"));
+    return true;
   }
 
   function clearSettings() {
     localSteamId.value = "";
+    resolvedSteamId.value = "";
+    resolveStatus.value = "idle";
+    resolveMessage.value = "";
     cookieSteamId.value = "";
     toast.success(t("common.resetSuccessfully"));
   }
 
   function exportSettings() {
-    const currentSteamId = localSteamId.value.trim() || cookieSteamId.value || "";
+    const currentSteamId =
+      resolvedSteamId.value || localSteamId.value.trim() || cookieSteamId.value || "";
 
     const settings = {
       exportedAt: new Date().toISOString(),
@@ -70,9 +168,13 @@ export function useSettings(isOpen: Ref<boolean | undefined>) {
           const val = String(data.steam_id);
           cookieSteamId.value = val;
           localSteamId.value = val;
+          resolveInput(val);
         }
 
-        if (data.steam_hidden_analytics_games && typeof data.steam_hidden_analytics_games === "object") {
+        if (
+          data.steam_hidden_analytics_games &&
+          typeof data.steam_hidden_analytics_games === "object"
+        ) {
           useStateHiddenAnalyticsGames().value = data.steam_hidden_analytics_games;
         }
 
@@ -87,6 +189,10 @@ export function useSettings(isOpen: Ref<boolean | undefined>) {
 
   return {
     localSteamId,
+    resolvedSteamId,
+    isResolving,
+    resolveStatus,
+    resolveMessage,
     saveSettings,
     clearSettings,
     exportSettings,

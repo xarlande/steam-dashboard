@@ -52,7 +52,12 @@
       "exportSuccess": "Settings exported successfully!",
       "importSuccess": "Settings imported! Reloading...",
       "importError": "Invalid settings file. Please check the JSON format.",
-      "importFileError": "Failed to read the file."
+      "importFileError": "Failed to read the file.",
+      "steamIdOrUrl": "Steam ID or Profile URL",
+      "steamIdOrUrlPlaceholder": "Profile link (steamcommunity.com/id/...) or 17-digit ID",
+      "steamIdOrUrlHelp": "Supports profile URLs (steamcommunity.com/id/... or /profiles/...), custom vanity name, or numeric Steam64 ID.",
+      "profileNotFound": "Steam profile not found for this URL or username.",
+      "resolveError": "Failed to resolve Steam profile."
     },
     "refreshSuccess": "Library updated successfully!",
     "refreshError": "Failed to update library.",

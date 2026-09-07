@@ -52,7 +52,12 @@
       "exportSuccess": "Налаштування успішно експортовано!",
       "importSuccess": "Налаштування імпортовано! Перезавантаження...",
       "importError": "Некоректний файл налаштувань. Перевірте формат JSON.",
-      "importFileError": "Не вдалося прочитати файл."
+      "importFileError": "Не вдалося прочитати файл.",
+      "steamIdOrUrl": "Steam ID або посилання на профіль",
+      "steamIdOrUrlPlaceholder": "Посилання на профіль (steamcommunity.com/id/...) або 17-значний ID",
+      "steamIdOrUrlHelp": "Підтримуються посилання на профіль (steamcommunity.com/id/... або /profiles/...), нікнейм або числовий Steam64 ID.",
+      "profileNotFound": "Профіль Steam не знайдено за вказаним посиланням або нікнеймом.",
+      "resolveError": "Не вдалося перевірити профіль Steam."
     },
     "refreshSuccess": "Бібліотеку успішно оновлено!",
     "refreshError": "Не вдалося оновити бібліотеку.",
