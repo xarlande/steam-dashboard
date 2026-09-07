@@ -1,11 +1,11 @@
 <template>
   <NuxtLinkLocale
     :to="`/game/${game.appid}`"
-    class="group block h-full rounded-xl transition-all duration-300 hover:-translate-y-1.5"
+    class="game-card-item group block h-full rounded-xl transition-all duration-300 hover:-translate-y-1.5"
     :class="cardTheme.shadow"
   >
     <UiCard
-      class="bg-card/45 flex h-full flex-col gap-0 overflow-hidden py-0 backdrop-blur-xs transition-all duration-300"
+      class="bg-card flex h-full flex-col gap-0 overflow-hidden py-0 transition-all duration-300"
       :class="cardTheme.ring"
     >
       <!-- Game Capsule Banner -->
@@ -14,12 +14,13 @@
           :src="game.header_img"
           :alt="game.name"
           loading="lazy"
+          decoding="async"
           class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
           @error="handleImageError"
         />
         <!-- Category Badge -->
         <UiBadge
-          class="absolute top-2.5 right-2.5 rounded-md border px-2 py-0.5 text-[9px] font-black tracking-wider uppercase shadow-xs backdrop-blur-md transition-all duration-300"
+          class="absolute top-2.5 right-2.5 rounded-md border px-2 py-0.5 text-[9px] font-black tracking-wider uppercase shadow-xs transition-all duration-300"
           :class="cardTheme.badge"
         >
           {{ cardTheme.badgeText }}
@@ -114,3 +115,10 @@ function formatHours(hours: number): string {
   return new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(hours);
 }
 </script>
+
+<style scoped>
+.game-card-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+</style>
